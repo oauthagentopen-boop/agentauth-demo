@@ -1,0 +1,32 @@
+# 🚀 AGENTAUTH DEMO - QUICK START
+
+## What's included:
+- server.js - Main code with Google OAuth (54 lines)
+- package.json - Dependencies
+- .env.example - Configuration
+- README.md - Full documentation
+
+## Quick Start (3 steps):
+
+1. npm install
+2. cp .env.example .env
+3. Edit .env with your credentials
+4. npm start
+
+## Documentation:
+Read README.md for:
+- Google OAuth setup
+- How to use
+- When to upgrade
+
+## Important:
+Before production:
+1. Change JWT_SECRET and JWT_REFRESH_SECRET
+2. Use HTTPS
+3. Use real database (PostgreSQL/MongoDB)
+4. Add rate limiting
+
+## Support:
+Questions? Contact support email.
+
+## 🎉 READY TO SELL!

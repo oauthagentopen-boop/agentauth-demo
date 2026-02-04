@@ -1,116 +1,116 @@
 # AgentAuth Demo 🚀
 
-Versão gratuita/demo do AgentAuth - Sistema de autenticação OAuth para agentes de IA.
+Free/demo version of AgentAuth - OAuth authentication system for AI agents and developers.
 
-## ⚡ O que é?
+## ⚡ What is it?
 
-Demo simplificada que mostra como implementar login com Google OAuth em **menos de 50 linhas de código**.
+Simplified demo showing how to implement Google OAuth login in **less than 50 lines of code**.
 
-## 🎯 Versões Disponíveis
+## 🎯 Available Versions
 
-| Versão | Preço | O que inclui |
-|--------|-------|--------------|
-| **Demo** (esta) | FREE | Google OAuth básico |
+| Version | Price | What's Included |
+|--------|-------|----------------|
+| **Demo** (this) | FREE | Basic Google OAuth |
 | **Starter** | $5 | Google + GitHub + JWT |
-| **Pro** | $47 | Todos providers + UI + Suporte |
+| **Pro** | $47 | All providers + UI + Support |
 
-👉 [Comprar versões pagas](https://agentauth-pro.vercel.app)
+👉 [Buy paid versions](https://agentauth-ultra.vercel.app)
 
-## 🚀 Instalação Rápida (Demo)
+## 🚀 Quick Install (Demo)
 
-### 1. Clone o repositório
+### 1. Clone the repository
 ```bash
-git clone https://github.com/seuuser/agentauth-demo.git
+git clone https://github.com/oauthagentopen-boop/agentauth-demo.git
 cd agentauth-demo
 npm install
 ```
 
-### 2. Configure o Google OAuth
-1. Acesse [Google Cloud Console](https://console.cloud.google.com)
-2. Crie um projeto novo
-3. Ative a API "Google People"
-4. Crie credenciais OAuth 2.0
-5. Adicione `http://localhost:3000/auth/google/callback` nas URIs autorizadas
+### 2. Configure Google OAuth
+1. Go to [Google Cloud Console](https://console.cloud.google.com)
+2. Create a new project
+3. Enable the "Google People" API
+4. Create OAuth 2.0 credentials
+5. Add `http://localhost:3000/auth/google/callback` to authorized URIs
 
-### 3. Configure as variáveis
+### 3. Set up environment variables
 ```bash
 cp .env.example .env
-# Edite .env com suas credenciais
+# Edit .env with your credentials
 ```
 
-### 4. Execute
+### 4. Run
 ```bash
 npm start
 ```
 
-Acesse: http://localhost:3000
+Access: http://localhost:3000
 
-## 📁 Estrutura do Demo
+## 📁 Demo Structure
 
 ```
 agentauth-demo/
-├── server.js          # Servidor Express com Google OAuth
-├── .env.example       # Configurações
-├── package.json       # Dependências
-└── README.md          # Este arquivo
+├── server.js          # Express server with Google OAuth
+├── .env.example       # Configuration
+├── package.json       # Dependencies
+└── README.md          # This file
 ```
 
-## 🔑 Código Principal
+## 🔑 Main Code
 
 ```javascript
-// server.js - Versão Demo (simplificada)
+// server.js - Demo version (simplified)
 const express = require('express');
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 
-// Configuração Google OAuth
+// Google OAuth Configuration
 passport.use(new GoogleStrategy({
     clientID: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     callbackURL: "/auth/google/callback"
   },
   (accessToken, refreshToken, profile, done) => {
-    // Retorna dados do usuário
+    // Return user data
     return done(null, profile);
   }
 ));
 
-// Rotas
+// Routes
 app.get('/auth/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
 app.get('/auth/google/callback', passport.authenticate('google'), (req, res) => {
   res.json({ success: true, user: req.user });
 });
 ```
 
-## 🆚 Comparativo: Demo vs Pago
+## 🆚 Comparison: Demo vs Paid
 
-| Recurso | Demo (Free) | Starter ($5) | Pro ($47) |
+| Feature | Demo (Free) | Starter ($5) | Pro ($47) |
 |---------|-------------|--------------|-----------|
 | Google OAuth | ✅ | ✅ | ✅ |
 | GitHub OAuth | ❌ | ✅ | ✅ |
 | Twitter/Discord | ❌ | ❌ | ✅ |
-| JWT Tokens | ❌ | ✅ Básico | ✅ Completo |
+| JWT Tokens | ❌ | ✅ Basic | ✅ Complete |
 | Refresh Token | ❌ | ❌ | ✅ |
-| UI de Login | ❌ | ❌ | ✅ |
-| Documentação | Básica | Completa | Premium |
-| Suporte | ❌ | Email | 30 dias |
+| Login UI | ❌ | ❌ | ✅ |
+| Documentation | Basic | Complete | Premium |
+| Support | ❌ | Email | 30 days |
 
-## 💡 Quando fazer upgrade?
+## 💡 When to upgrade?
 
-- **Para Starter ($5)**: Quando precisar de GitHub OAuth ou JWT
-- **Para Pro ($47)**: Quando precisar de múltiplos providers, UI pronta ou suporte
+- **To Starter ($5)**: When you need GitHub OAuth or JWT
+- **To Pro ($47)**: When you need multiple providers, ready UI, or support
 
-## 📞 Suporte
+## 📞 Support
 
-Demo = sem suporte oficial.
+Demo = no official support.
 
-Para suporte, compre a versão Starter ou Pro em:
-👉 https://agentauth-pro.vercel.app
+For support, buy the Starter or Pro version at:
+👉 https://agentauth-ultra.vercel.app
 
-## 📄 Licença
+## 📄 License
 
-MIT - Use como quiser, mas considere apoiar comprando as versões pagas! 🙏
+MIT - Use as you wish, but consider supporting by buying the paid versions! 🙏
 
 ---
 
-**Feito com ❤️ para a comunidade de agentes de IA**
+**Made with ❤️ for the AI agent community**
